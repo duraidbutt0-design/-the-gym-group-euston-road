@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gym Group London Euston Road | 24/7 Gym in London</title>
+    <meta name="description" content="Join The Gym Group London Euston Road for flexible memberships, premium fitness equipment, personal training, and free classes. Open 24/7.">
+    <meta name="keywords" content="London gym, 24 hour gym London, fitness center London, gym near Euston Road, personal trainer London, affordable gym London, fitness classes London, strength training gym London">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --charcoal: #1a1a1a;
+            --light-charcoal: #262626;
+            --primary-accent: #00ff41; /* Electric Green */
+            --text-main: #ffffff;
+            --text-muted: #b3b3b3;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--light-charcoal);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: var(--font-heading);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .logo span { color: var(--primary-accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links li:hover, .nav-links li.active {
+            color: var(--primary-accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-accent);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #00cc34;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 65, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-main);
+            color: var(--bg-color);
+            transform: translateY(-3px);
+        }
+
+        /* --- PAGES / SECTIONS --- */
+        .page {
+            display: none;
+            padding-top: 80px; /* Offset for sticky nav */
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-padding { padding: 80px 5%; }
+        .text-center { text-align: center; }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+        .section-title span { color: var(--primary-accent); }
+        .section-subtitle { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* --- HOME PAGE --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(13,13,13,0.8), rgba(13,13,13,0.8)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; margin-bottom: 50px; }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--light-charcoal);
+            padding-top: 30px;
+        }
+
+        .hero-features div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .hero-features i { color: var(--primary-accent); }
+
+        .grid-4, .grid-3, .grid-2 {
+            display: grid;
+            gap: 30px;
+        }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+        .card {
+            background: var(--charcoal);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--light-charcoal);
+            transition: var(--transition);
+        }
+        .card:hover {
+            border-color: var(--primary-accent);
+            transform: translateY(-5px);
+        }
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary-accent);
+            margin-bottom: 20px;
+        }
+        .card h3 { margin-bottom: 15px; font-size: 1.2rem; }
+        .card p { color: var(--text-muted); }
+
+        .stats-banner {
+            background: var(--primary-accent);
+            color: var(--bg-color);
+            padding: 60px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-item h3 { font-size: 2rem; margin-bottom: 10px; }
+        .stat-item p { font-weight: 600; }
+
+        .cta-section {
+            background: linear-gradient(rgba(13,13,13,0.9), rgba(13,13,13,0.9)), url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            text-align: center;
+        }
+
+        /* --- ABOUT PAGE --- */
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        /* --- FACILITIES & CLASSES --- */
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+        .list-item i { color: var(--primary-accent); font-size: 1.2rem; }
+
+        /* --- CONTACT PAGE --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info { background: var(--charcoal); padding: 40px; border-radius: 8px; }
+        .contact-info h3 { margin-bottom: 20px; color: var(--primary-accent); }
+        .contact-info p { margin-bottom: 15px; display: flex; gap: 15px; align-items: center; }
+        .contact-info i { color: var(--primary-accent); font-size: 1.2rem; }
+
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--charcoal);
+            border: 1px solid var(--light-charcoal);
+            color: var(--text-main);
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+        }
+        
+        .map-container { margin-top: 50px; height: 400px; width: 100%; border-radius: 8px; overflow: hidden; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--charcoal);
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid var(--light-charcoal);
+        }
+        .footer-logo { font-size: 1.5rem; font-weight: 800; font-family: var(--font-heading); margin-bottom: 20px; }
+        .footer-logo span { color: var(--primary-accent); }
+        .footer-text { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--charcoal);
+                padding: 20px 5%;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo" onclick="navigate('home')">THE GYM GROUP <span>EUSTON</span></div>
+        <ul class="nav-links" id="nav-links">
+            <li class="nav-item active" onclick="navigate('home')">Home</li>
+            <li class="nav-item" onclick="navigate('about')">About Us</li>
+            <li class="nav-item" onclick="navigate('facilities')">Facilities</li>
+            <li class="nav-item" onclick="navigate('classes')">Classes & PT</li>
+            <li class="nav-item" onclick="navigate('contact')">Contact</li>
+        </ul>
+        <div class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- PAGE 1: HOME -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Train Anytime at London’s Premier <span>24/7</span> Fitness Destination</h1>
+                <p>State-of-the-art equipment, expert coaching, free fitness classes, and flexible memberships designed to help you achieve your goals.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigate('contact')">Join Now</button>
+                    <button class="btn btn-outline" onclick="navigate('facilities')">Book a Tour</button>
+                </div>
+                <div class="hero-features">
+                    <div><i class="fas fa-clock"></i> Open 24/7</div>
+                    <div><i class="fas fa-file-signature"></i> No Long-Term Contracts</div>
+                    <div><i class="fas fa-users"></i> Free Fitness Classes</div>
+                    <div><i class="fas fa-dumbbell"></i> Expert Personal Trainers</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <h2 class="section-title text-center">Why <span>Choose Us</span></h2>
+            <div class="grid-4" style="margin-top: 50px;">
+                <div class="card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Flexible Memberships</h3>
+                    <p>Enjoy complete flexibility with affordable plans and no long-term commitments.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Premium Equipment</h3>
+                    <p>Access world-class cardio and strength training equipment designed for every fitness level.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-stopwatch"></i>
+                    <h3>Train Anytime</h3>
+                    <p>Our facility is open 24 hours a day, 365 days a year to fit your schedule.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-people-group"></i>
+                    <h3>Community Atmosphere</h3>
+                    <p>Friendly staff and supportive members create a welcoming training environment.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-banner">
+            <div class="stat-item"><h3>18+</h3><p>Treadmills</p></div>
+            <div class="stat-item"><h3>8</h3><p>Olympic Rigs</p></div>
+            <div class="stat-item"><h3>18</h3><p>Adjustable Benches</p></div>
+            <div class="stat-item"><h3>24/7</h3><p>Access</p></div>
+            <div class="stat-item"><h3>4.8</h3><p>Star Rating</p></div>
+            <div class="stat-item"><h3>1000s</h3><p>Active Members</p></div>
+        </section>
+
+        <section class="section-padding text-center">
+            <h2 class="section-title">What Our <span>Members Say</span></h2>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="card text-left">
+                    <div style="color:#FFD700; margin-bottom:10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>“Excellent gym with plenty of equipment and a fantastic atmosphere. The staff are incredibly helpful.”</p>
+                    <h4 style="margin-top:15px;">- Sarah M.</h4>
+                </div>
+                <div class="card text-left">
+                    <div style="color:#FFD700; margin-bottom:10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>“One of the best value gyms in London. Always clean and well maintained.”</p>
+                    <h4 style="margin-top:15px;">- James R.</h4>
+                </div>
+                <div class="card text-left">
+                    <div style="color:#FFD700; margin-bottom:10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>“The equipment selection rivals premium clubs. Highly recommended.”</p>
+                    <h4 style="margin-top:15px;">- Michael T.</h4>
+                </div>
+                <div class="card text-left">
+                    <div style="color:#FFD700; margin-bottom:10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>“Great classes, friendly trainers, and open 24 hours. Perfect for my schedule.”</p>
+                    <h4 style="margin-top:15px;">- Emma L.</h4>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding cta-section">
+            <h2 class="section-title" style="color:white;">Ready to Start Your <span>Fitness Journey?</span></h2>
+            <p style="color:white; margin-bottom:30px; font-size:1.2rem;">Join a community focused on helping you become stronger, healthier, and more confident.</p>
+            <button class="btn btn-primary" onclick="navigate('contact')">Become a Member</button>
+        </section>
+    </div>
+
+    <!-- PAGE 2: ABOUT US -->
+    <div id="about" class="page">
+        <section class="section-padding">
+            <h2 class="section-title text-center">About <span>The Gym Group</span></h2>
+            <div class="grid-2" style="margin-top: 50px; align-items: center;">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=800&q=80" alt="Gym Interior" class="about-image">
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 20px; font-size: 1.8rem;">Our Story</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">The Gym Group London Euston Road was created to provide affordable, high-quality fitness facilities without restrictive contracts. Conveniently located in Regent’s Place, our mission is to make fitness accessible to everyone.</p>
+                    <p style="color: var(--text-muted);">Our spacious facility combines cutting-edge equipment, expert guidance, and an inclusive atmosphere where members of all fitness levels can thrive.</p>
+                    
+                    <h3 style="margin-bottom: 10px; margin-top: 30px; font-size: 1.8rem;">Our Mission</h3>
+                    <p style="color: var(--text-muted); border-left: 4px solid var(--primary-accent); padding-left: 15px;">To provide affordable, flexible, and accessible fitness solutions that empower people to live healthier lives.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title text-center" style="margin-top: 80px;">Our <span>Core Values</span></h2>
+            <div class="grid-4" style="margin-top: 40px;">
+                <div class="card text-center">
+                    <i class="fas fa-door-open"></i>
+                    <h3>Accessibility</h3>
+                    <p>Fitness should be available to everyone.</p>
+                </div>
+                <div class="card text-center">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Excellence</h3>
+                    <p>We continuously invest in top-tier equipment and facilities.</p>
+                </div>
+                <div class="card text-center">
+                    <i class="fas fa-hands-holding-circle"></i>
+                    <h3>Community</h3>
+                    <p>We foster a welcoming environment where everyone feels supported.</p>
+                </div>
+                <div class="card text-center">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Results</h3>
+                    <p>We help members achieve measurable progress.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 3: FACILITIES & EQUIPMENT -->
+    <div id="facilities" class="page">
+        <section class="section-padding">
+            <h2 class="section-title text-center">World-Class <span>Facilities</span></h2>
+            <p class="section-subtitle text-center">Train Anytime. Achieve Everything. Explore our state-of-the-art training zones tailored for every goal.</p>
+
+            <div class="grid-3" style="margin-top: 50px;">
+                <div class="card">
+                    <h3>Strength Training Area</h3>
+                    <hr style="border-color: var(--light-charcoal); margin: 15px 0;">
+                    <ul>
+                        <li class="list-item"><i class="fas fa-check"></i> Olympic Squat Racks</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Performance Rigs</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Plate Loaded Machines</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Cable Resistance Stations</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Adjustable Benches</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Dumbbell Areas</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Cardio Zone</h3>
+                    <hr style="border-color: var(--light-charcoal); margin: 15px 0;">
+                    <ul>
+                        <li class="list-item"><i class="fas fa-check"></i> Treadmills</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Upright & Recumbent Bikes</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Spin Bikes</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Rowing Machines</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Cross Trainers</li>
+                        <li class="list-item"><i class="fas fa-check"></i> Assault Bikes & Ski Ergs</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Specialized Zones</h3>
+                    <hr style="border-color: var(--light-charcoal); margin: 15px 0;">
+                    <ul>
+                        <li class="list-item"><i class="fas fa-bolt"></i> Functional Fitness Zone</li>
+                        <li class="list-item"><i class="fas fa-box"></i> Box 12 Training Area</li>
+                        <li class="list-item"><i class="fas fa-road"></i> Prowler Sled Track</li>
+                        <li class="list-item"><i class="fas fa-fire"></i> Glute Training Zone</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title text-center" style="margin-top: 80px;">Facility <span>Amenities</span></h2>
+            <div class="grid-4" style="margin-top: 40px;">
+                <div class="list-item"><i class="fas fa-wifi"></i> Free High-Speed Wi-Fi</div>
+                <div class="list-item"><i class="fas fa-shower"></i> Clean Showers</div>
+                <div class="list-item"><i class="fas fa-person-booth"></i> Spacious Changing Rooms</div>
+                <div class="list-item"><i class="fas fa-lock"></i> Secure Lockers</div>
+                <div class="list-item"><i class="fas fa-wheelchair"></i> Wheelchair Accessible</div>
+                <div class="list-item"><i class="fas fa-restroom"></i> Accessible Restrooms</div>
+                <div class="list-item"><i class="fas fa-bottle-water"></i> Sports Water Refill</div>
+                <div class="list-item"><i class="fas fa-mobile-screen"></i> Crowd Tracking App</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 4: CLASSES & PERSONAL TRAINING -->
+    <div id="classes" class="page">
+        <section class="section-padding">
+            <h2 class="section-title text-center">Classes & <span>Personal Training</span></h2>
+            
+            <div class="grid-2" style="margin-top: 50px;">
+                <!-- Classes -->
+                <div>
+                    <h3 style="margin-bottom: 10px;">Fitness Classes</h3>
+                    <p style="color: var(--primary-accent); margin-bottom: 30px; font-weight:bold;">Included Free With Membership</p>
+                    
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h4>HYROX Training</h4>
+                        <p>Performance-based endurance and strength sessions.</p>
+                    </div>
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h4>HIIT Workouts</h4>
+                        <p>High-energy fat-burning training.</p>
+                    </div>
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h4>Strength & Conditioning</h4>
+                        <p>Build power, strength, and athletic performance.</p>
+                    </div>
+                    <div class="card" style="margin-bottom: 20px;">
+                        <h4>Cardio Classes</h4>
+                        <p>Improve stamina and heart health.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Mind & Body Sessions</h4>
+                        <p>Enhance mobility, flexibility, and recovery.</p>
+                    </div>
+                </div>
+
+                <!-- Personal Training -->
+                <div>
+                    <h3 style="margin-bottom: 10px;">Personal Training</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">Our experienced personal trainers provide expert guidance tailored to your specific goals.</p>
+                    
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4 style="margin-bottom: 15px; color: var(--primary-accent);">We Provide:</h4>
+                            <ul>
+                                <li class="list-item"><i class="fas fa-bullseye"></i> Goal Planning</li>
+                                <li class="list-item"><i class="fas fa-fire-alt"></i> Fat Loss Coaching</li>
+                                <li class="list-item"><i class="fas fa-dumbbell"></i> Strength Programs</li>
+                                <li class="list-item"><i class="fas fa-apple-alt"></i> Nutrition Guidance</li>
+                                <li class="list-item"><i class="fas fa-chart-line"></i> Progress Tracking</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4 style="margin-bottom: 15px; color: var(--primary-accent);">Benefits:</h4>
+                            <ul>
+                                <li class="list-item"><i class="fas fa-check-circle"></i> Custom Plans</li>
+                                <li class="list-item"><i class="fas fa-check-circle"></i> Accountability</li>
+                                <li class="list-item"><i class="fas fa-check-circle"></i> Faster Results</li>
+                                <li class="list-item"><i class="fas fa-check-circle"></i> Improved Technique</li>
+                                <li class="list-item"><i class="fas fa-check-circle"></i> Injury Prevention</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 5: CONTACT -->
+    <div id="contact" class="page">
+        <section class="section-padding">
+            <h2 class="section-title text-center">Get in <span>Touch</span></h2>
+            
+            <div class="contact-wrapper" style="margin-top: 50px;">
+                <div class="contact-info">
+                    <h3>Visit Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 1 Triton Square, Regent’s Place<br>London NW1 3AN, United Kingdom</p>
+                    <p><i class="fas fa-phone"></i> +44 300 303 4800</p>
+                    <p><i class="fas fa-clock"></i> Open 24 Hours, 7 Days a Week</p>
+                    
+                    <h3 style="margin-top: 40px; margin-bottom: 20px;">FAQ</h3>
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="font-size: 1rem; color: var(--text-main);">Is the gym open all day?</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Yes, members enjoy 24/7 access.</p>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="font-size: 1rem; color: var(--text-main);">Are there long-term contracts?</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">No. Flexible memberships are available.</p>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="font-size: 1rem; color: var(--text-main);">Are classes included?</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Yes, scheduled fitness classes are included.</p>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <h4 style="font-size: 1rem; color: var(--text-main);">Is the facility beginner-friendly?</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Absolutely. We welcome all fitness levels.</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-container card">
+                    <h3 style="margin-bottom: 20px;">Send an Inquiry</h3>
+                    <form class="contact-form" onsubmit="event.preventDefault();">
+                        <div class="form-group">
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Select Fitness Goal</option>
+                                <option value="weight_loss">Weight Loss</option>
+                                <option value="muscle">Build Muscle</option>
+                                <option value="endurance">Improve Endurance</option>
+                                <option value="general">General Fitness</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Google Maps Embed -->
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.38883656734!2d-0.1419725839659325!3d51.52443421727787!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761b2ed0409a89%3A0xb35a0f2b2b1897e9!2sThe%20Gym%20Group%20London%20Euston%20Road!5e0!3m2!1sen!2sus!4v1689269438090!5m2!1sen!2sus" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">THE GYM GROUP <span>EUSTON</span></div>
+        <p class="footer-text">Train Anytime. Achieve Everything.</p>
+        <p class="footer-text" style="margin-top: 10px;">&copy; 2026 The Gym Group London Euston Road. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR SPA NAVIGATION -->
+    <script>
+        function navigate(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update active nav link state
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Highlight the clicked link (find matching text or context)
+            navItems.forEach(item => {
+                if(item.innerText.toLowerCase().includes(pageId.split('-')[0])) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const navLinks = document.getElementById('nav-links');
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
